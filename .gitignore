@@ -1,0 +1,34 @@
+# Claude Code project files — local context only (not seed/)
+CLAUDE.md
+.claude/
+!seed/.claude/
+!seed/.claude/**
+
+# macOS
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.env
+.venv/
+venv/
+searches.json
