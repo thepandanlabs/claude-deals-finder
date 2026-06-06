@@ -1,6 +1,7 @@
 # Claude Code project files — local context only (not seed/)
 CLAUDE.md
 .claude/
+!seed/CLAUDE.md
 !seed/.claude/
 !seed/.claude/**
 
