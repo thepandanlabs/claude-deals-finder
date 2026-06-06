@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Any Deal — Pandan Labs</title>
+<meta name="description" content="A 60-minute workshop for any audience. Use Claude to compare electronics prices across Jarir and Amazon Saudi Arabia — live demo then build it yourself.">
+<meta property="og:title" content="Find Any Deal">
+<meta property="og:description" content="Find the best deal on any electronics product in Saudi Arabia. One command, live prices, no scraping.">
+<meta property="og:type" content="website">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'bg-base':       '#262624',
+          'bg-card':       '#2e2e2c',
+          'bg-card-hover': '#363633',
+          'border-soft':   'hsl(240 3.7% 15.9%)',
+          'fg-base':       'hsl(0 0% 98%)',
+          'fg-muted':      'hsl(0 0% 64%)',
+          'accent':        '#D17D59',
+          'accent-hover':  '#B8674A',
+          'accent-soft':   'rgba(209, 125, 89, 0.12)',
+        },
+        fontFamily: {
+          'sans': ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          'mono': ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #262624; color: hsl(0 0% 98%); }
+  .terminal-box {
+    border: 1px solid #D17D59;
+    border-radius: 0.25rem;
+    position: relative;
+    margin-top: 1.25rem;
+  }
+  .terminal-box-label {
+    position: absolute;
+    top: -0.65em;
+    left: 1rem;
+    background: #262624;
+    padding: 0 0.5rem;
+    color: #D17D59;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+  .term-output {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    color: hsl(0 0% 72%);
+    white-space: pre;
+  }
+  @media (min-width: 640px)  { .term-output { font-size: 0.75rem; } }
+  @media (min-width: 1024px) { .term-output { font-size: 0.8125rem; } }
+  .term-cmd   { color: #D17D59; }
+  .term-dim   { color: hsl(0 0% 46%); }
+  .term-green { color: #7EC8A4; }
+  .term-yellow { color: #EAB308; }
+  .card-hover { transition: background 0.12s, border-color 0.12s; }
+  .card-hover:hover { background: #363633; border-color: hsl(240 3.7% 22%); }
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(209,125,89,0.12);
+    color: #D17D59;
+  }
+  .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1.1rem; border-radius: 0.25rem; font-size: 0.8125rem; font-weight: 600; text-decoration: none; transition: background 0.12s; cursor: pointer; border: none; }
+  .btn-primary { background: #D17D59; color: #fff; }
+  .btn-primary:hover { background: #B8674A; }
+  .btn-secondary { background: #2e2e2c; color: hsl(0 0% 98%); border: 1px solid hsl(240 3.7% 15.9%); }
+  .btn-secondary:hover { background: #363633; }
+  .block-num {
+    width: 2rem; height: 2rem; min-width: 2rem;
+    border-radius: 50%;
+    border: 1.5px solid #D17D59;
+    color: #D17D59;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- NAV -->
+<nav class="border-b border-border-soft px-6 py-3 flex items-center justify-between max-w-6xl mx-auto">
+  <span class="font-mono text-sm font-semibold text-accent">Pandan Labs</span>
+  <div class="flex items-center gap-4 text-xs text-fg-muted">
+    <a href="viewer.html?file=resources/prerequisites.md" class="hover:text-fg-base transition-colors">Before You Arrive</a>
+    <a href="https://github.com/thepandanlabs/claude-deals-finder" class="hover:text-fg-base transition-colors" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+  <div class="max-w-2xl">
+    <div class="tag mb-4">60-minute workshop</div>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 leading-tight">
+      Find any deal.<br>
+      <span class="text-accent">One command.</span>
+    </h1>
+    <p class="text-fg-muted text-lg leading-relaxed mb-8">
+      You've seen someone ask Claude for a recommendation on a product. This session makes that permanent — a single command that searches Jarir Bookstore and Amazon Saudi Arabia live, returns SAR prices, stock status, and a recommendation. No manual browsing. No scraping. No retailer APIs.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="viewer.html?file=days/block-01-demo.md" class="btn btn-primary">Start Block 1 →</a>
+      <a href="viewer.html?file=resources/prerequisites.md" class="btn btn-secondary">Before You Arrive</a>
+    </div>
+  </div>
+
+  <!-- Terminal demo -->
+  <div class="terminal-box mt-10 max-w-3xl">
+    <div class="terminal-box-label">terminal</div>
+    <div class="p-5">
+      <div class="term-output"><span class="term-cmd">$</span> python compare.py "TP-Link Deco BE65"
+
+<span class="term-dim">Searching Jarir and Amazon.sa for: TP-Link Deco BE65...</span>
+
+| Store        | Price (SAR) | In Stock | Notes                            |
+|-------------|-------------|----------|----------------------------------|
+| Jarir        | 549         | Yes      | Bundle: free TP-Link RE550 ext.  |
+| Amazon.sa    | 589         | Yes      | Prime eligible, 2-day delivery   |
+
+<span class="term-green">Recommendation: Jarir — SAR 40 cheaper with a bundle deal today.</span>
+
+<span class="term-cmd">$</span> python compare.py "Sony WH-1000XM5"
+
+<span class="term-dim">Searching Jarir and Amazon.sa for: Sony WH-1000XM5...</span>
+
+| Store        | Price (SAR) | In Stock | Notes                        |
+|-------------|-------------|----------|------------------------------|
+| Jarir        | 1,099       | Yes      | Includes Sony carry case     |
+| Amazon.sa    | 999         | Yes      | Lightning deal ends midnight |
+
+<span class="term-yellow">Recommendation: Amazon.sa — SAR 100 cheaper, lightning deal active.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL DO -->
+<section class="max-w-6xl mx-auto px-6 py-12 border-t border-border-soft">
+  <h2 class="text-xl font-bold mb-8">What happens in 60 minutes</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="block-num">1</div>
+        <span class="text-xs text-fg-muted font-mono">0:00 – 0:15</span>
+      </div>
+      <h3 class="font-semibold mb-2">The live demo</h3>
+      <p class="text-fg-muted text-sm leading-relaxed">Facilitator pastes one prompt into Claude.ai. A price comparison table appears in 20 seconds. No code. Room reacts.</p>
+    </div>
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="block-num">2</div>
+        <span class="text-xs text-fg-muted font-mono">0:15 – 0:25</span>
+      </div>
+      <h3 class="font-semibold mb-2">Write the spec</h3>
+      <p class="text-fg-muted text-sm leading-relaxed">Open PRD.md. Read two stubs. Add one rule to CLAUDE.md in plain English. That rule is what you're building.</p>
+    </div>
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="block-num">3</div>
+        <span class="text-xs text-fg-muted font-mono">0:25 – 0:50</span>
+      </div>
+      <h3 class="font-semibold mb-2">Build with Claude Code</h3>
+      <p class="text-fg-muted text-sm leading-relaxed">Open Claude Code. Run <span class="font-mono text-accent text-xs">/plan</span> → approve → <span class="font-mono text-accent text-xs">/implement</span>. Test with a real product. See it work.</p>
+    </div>
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="block-num">4</div>
+        <span class="text-xs text-fg-muted font-mono">0:50 – 1:00</span>
+      </div>
+      <h3 class="font-semibold mb-2">Extend + wrap</h3>
+      <p class="text-fg-muted text-sm leading-relaxed">Pick a stub: add Noon.com or add search history. One Claude Code prompt. See what building one more feature looks like.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCKS -->
+<section class="max-w-6xl mx-auto px-6 py-12 border-t border-border-soft">
+  <h2 class="text-xl font-bold mb-2">Session blocks</h2>
+  <p class="text-fg-muted text-sm mb-8">Each block opens in the markdown viewer with Facilitator and Participant tabs.</p>
+  <div class="grid sm:grid-cols-2 gap-4">
+
+    <a href="viewer.html?file=days/block-01-demo.md" class="bg-bg-card border border-border-soft rounded p-5 card-hover block no-underline">
+      <div class="flex items-start gap-4">
+        <div class="block-num mt-0.5">1</div>
+        <div>
+          <div class="text-xs text-fg-muted font-mono mb-1">0:00 – 0:15</div>
+          <h3 class="font-semibold mb-1">The Live Demo</h3>
+          <p class="text-fg-muted text-sm leading-relaxed">Icebreaker. One prompt into claude.ai. Show what's possible with zero code before anyone opens a terminal.</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="viewer.html?file=days/block-02-spec.md" class="bg-bg-card border border-border-soft rounded p-5 card-hover block no-underline">
+      <div class="flex items-start gap-4">
+        <div class="block-num mt-0.5">2</div>
+        <div>
+          <div class="text-xs text-fg-muted font-mono mb-1">0:15 – 0:25</div>
+          <h3 class="font-semibold mb-1">Write the Spec</h3>
+          <p class="text-fg-muted text-sm leading-relaxed">PRD walk + CLAUDE.md rule writing. The discipline is in the spec, not the syntax.</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="viewer.html?file=days/block-03-build.md" class="bg-bg-card border border-border-soft rounded p-5 card-hover block no-underline">
+      <div class="flex items-start gap-4">
+        <div class="block-num mt-0.5">3</div>
+        <div>
+          <div class="text-xs text-fg-muted font-mono mb-1">0:25 – 0:50</div>
+          <h3 class="font-semibold mb-1">Build with Claude Code</h3>
+          <p class="text-fg-muted text-sm leading-relaxed">Plan Mode → approve → implement. <span class="font-mono text-accent text-xs">compare.py</span> written and tested in 25 minutes.</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="viewer.html?file=days/block-04-extend-wrap.md" class="bg-bg-card border border-border-soft rounded p-5 card-hover block no-underline">
+      <div class="flex items-start gap-4">
+        <div class="block-num mt-0.5">4</div>
+        <div>
+          <div class="text-xs text-fg-muted font-mono mb-1">0:50 – 1:00</div>
+          <h3 class="font-semibold mb-1">Extend + Wrap</h3>
+          <p class="text-fg-muted text-sm leading-relaxed">Pick Stub A (Noon.com) or Stub B (search history). One prompt. See the loop repeat.</p>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- BEFORE YOU ARRIVE -->
+<section class="max-w-6xl mx-auto px-6 py-12 border-t border-border-soft">
+  <h2 class="text-xl font-bold mb-6">Before you arrive</h2>
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="tag mb-3">Required</div>
+      <h3 class="font-semibold mb-2">Claude Pro + API key</h3>
+      <p class="text-fg-muted text-sm leading-relaxed">$20/month at claude.com/pricing. Get an API key at console.anthropic.com. Set <span class="font-mono text-xs">ANTHROPIC_API_KEY</span> in your terminal.</p>
+    </div>
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="tag mb-3">Required</div>
+      <h3 class="font-semibold mb-2">Python 3.11+ and uv</h3>
+      <p class="text-fg-muted text-sm leading-relaxed">Check: <span class="font-mono text-xs">python --version</span>. Install uv: <span class="font-mono text-xs">curl -LsSf astral.sh/uv/install.sh | sh</span></p>
+    </div>
+    <div class="bg-bg-card border border-border-soft rounded p-5">
+      <div class="tag mb-3">Required</div>
+      <h3 class="font-semibold mb-2">Seed repo cloned</h3>
+      <p class="text-fg-muted text-sm leading-relaxed"><span class="font-mono text-xs">git clone github.com/thepandanlabs/claude-deals-finder</span> then <span class="font-mono text-xs">cd claude-deals-finder/seed && python compare.py "test"</span></p>
+    </div>
+  </div>
+  <div class="mt-4">
+    <a href="viewer.html?file=resources/prerequisites.md" class="btn btn-secondary">Full setup guide →</a>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="max-w-6xl mx-auto px-6 py-12 border-t border-border-soft">
+  <h2 class="text-xl font-bold mb-6">Resources</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <a href="viewer.html?file=resources/prerequisites.md" class="bg-bg-card border border-border-soft rounded p-4 card-hover block no-underline">
+      <div class="tag mb-2">Setup</div>
+      <h3 class="font-semibold text-sm mb-1">Before You Arrive</h3>
+      <p class="text-fg-muted text-xs">API key, Python, seed repo. 20 minutes at home.</p>
+    </a>
+    <a href="viewer.html?file=resources/plan-mode.md" class="bg-bg-card border border-border-soft rounded p-4 card-hover block no-underline">
+      <div class="tag mb-2">Reference</div>
+      <h3 class="font-semibold text-sm mb-1">Plan Mode</h3>
+      <p class="text-fg-muted text-xs">How Plan Mode works and when to use it.</p>
+    </a>
+    <a href="viewer.html?file=resources/facilitator-notes.md" class="bg-bg-card border border-border-soft rounded p-4 card-hover block no-underline">
+      <div class="tag mb-2">Facilitator</div>
+      <h3 class="font-semibold text-sm mb-1">Facilitator Notes</h3>
+      <p class="text-fg-muted text-xs">Pre-session checklist, fallbacks, failure modes.</p>
+    </a>
+    <a href="viewer.html?file=resources/further-reading.md" class="bg-bg-card border border-border-soft rounded p-4 card-hover block no-underline">
+      <div class="tag mb-2">Reading</div>
+      <h3 class="font-semibold text-sm mb-1">Further Reading</h3>
+      <p class="text-fg-muted text-xs">Three things worth reading after the session.</p>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-border-soft mt-8 py-8 text-center text-fg-muted text-sm">
+  From Pandan Labs with ♥
+</footer>
+
+</body>
+</html>
