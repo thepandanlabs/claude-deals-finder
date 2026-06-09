@@ -4,13 +4,15 @@
 
 Two things you need before walking in. Both are free to try, one requires a paid plan.
 
-## 1. A paid Claude subscription + API key
+## 1. An Anthropic API key
 
-The $20/month Claude Pro plan covers this session. The free plan will not work — `compare.py` calls the Claude API directly.
+You do not need a subscription. An API key from `console.anthropic.com` is enough. Cost: ~SAR 0.40 per session.
 
-- Subscribe at `claude.com/pricing` → pick **Pro**
-- Then get an API key at `console.anthropic.com` → API Keys → Create key
+- Go to `console.anthropic.com` → sign up → **API Keys** → **Create key**
+- Add $5 minimum credit (covers 25+ sessions)
 - Set it in your terminal: `export ANTHROPIC_API_KEY=sk-ant-...`
+
+If you already have Claude Pro, you can use your existing account instead. [Free and zero-cost options are also available](free-options.md) — including OpenRouter and Gemini CLI.
 
 For Saudi Arabia: Anthropic officially supports KSA for both Claude.ai and the API. No VPN needed.
 
